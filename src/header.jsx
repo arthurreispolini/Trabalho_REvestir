@@ -1,26 +1,61 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./header.css"
 import "./App.css";
 import { FaShoppingCart } from "react-icons/fa";
 import { FaUser } from "react-icons/fa";
 import { FaHeart } from "react-icons/fa";
 import { FiSearch } from "react-icons/fi";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useCarrinho } from "./CarrinhoContext";
 import { useFavoritos } from "./FavoritosContext";
 import logo from "./assets/logo_revestir_divisor.png";
 
 
 function Header() {
-const[input,Setinput] = useState(false)
-const inputRef = useRef(null)
-const { totalItens } = useCarrinho()
-const { totalFavoritos } = useFavoritos()
+  const [input, setInput] = useState(false);
+  const [searchTerm, setSearchTerm] = useState("");
+  const inputRef = useRef(null);
+  const { totalItens } = useCarrinho();
+  const { totalFavoritos } = useFavoritos();
+  const location = useLocation();
+  const navigate = useNavigate();
 
-function alternarPesquisa() {
-  Setinput(!input)
-  inputRef.current?.focus()
-}
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    setSearchTerm(params.get("search") ?? "");
+  }, [location.search]);
+
+  function alternarPesquisa() {
+    setInput((atual) => !atual);
+    inputRef.current?.focus();
+  }
+
+  function realizarBusca() {
+    const termo = searchTerm.trim();
+
+    if (!termo) {
+      navigate("/produtos");
+      return;
+    }
+
+    navigate(`/produtos?search=${encodeURIComponent(termo)}`);
+  }
+
+  function handleSearchIconClick() {
+    if (!input) {
+      alternarPesquisa();
+      return;
+    }
+
+    realizarBusca();
+  }
+
+  function handleKeyDown(event) {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      realizarBusca();
+    }
+  }
 
   return (
     <>
@@ -31,7 +66,7 @@ function alternarPesquisa() {
       </Link>
      <div className={`pesquisa ${input ? "aberta" : ""}`}>
   <FiSearch
-    onClick={alternarPesquisa}
+    onClick={handleSearchIconClick}
     className="lupa"
   />
   <input
@@ -39,6 +74,9 @@ function alternarPesquisa() {
     type="text"
     placeholder="Pesquisar"
     className="input_lupa"
+    value={searchTerm}
+    onChange={(event) => setSearchTerm(event.target.value)}
+    onKeyDown={handleKeyDown}
   />
 </div>
       </div>

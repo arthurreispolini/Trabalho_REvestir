@@ -1,8 +1,9 @@
 import "./carrinho.css"
-import { Link } from "react-router-dom"
+import { Link, useLocation } from "react-router-dom"
 import Header from "./header"
 import Footer from "./footer"
 import { useCarrinho } from "./CarrinhoContext"
+import { useEffect } from "react"
 
 const moeda = (valor) =>
     valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })
@@ -15,6 +16,16 @@ const Icone = ({ children, className }) => (
 
 function Carrinho() {
     const { itens, totalItens, subtotal, alterarQuantidade, remover } = useCarrinho()
+    const location = useLocation()
+
+    useEffect(() => {
+        if (!location.hash) return
+
+        const destino = document.getElementById(location.hash.replace("#", ""))
+        if (destino) {
+            destino.scrollIntoView({ behavior: "smooth", block: "start" })
+        }
+    }, [location.hash])
 
     return (
         <div className="carrinho-page">
@@ -93,10 +104,39 @@ function Carrinho() {
                         <span>{moeda(subtotal)}</span>
                     </div>
 
-                    <button type="button" className="resumo-botao" disabled={itens.length === 0}>
+                    <button type="button" className="resumo-botao" disabled={itens.length === 0} onClick={() => window.location.hash = "pagamento"}>
                         <p>Finalizar compra</p>
                         <Icone><path d="M4 12h16M14 6l6 6-6 6" /></Icone>
                     </button>
+
+                    <section id="pagamento" className="pagamento">
+                        <h3>Pagamento</h3>
+
+                        <label>
+                            Nome no cartão
+                            <input type="text" placeholder="Seu nome" />
+                        </label>
+
+                        <label>
+                            Número do cartão
+                            <input type="text" placeholder="1234 5678 9012 3456" />
+                        </label>
+
+                        <div className="pagamento-duplo">
+                            <label>
+                                Validade
+                                <input type="text" placeholder="MM/AA" />
+                            </label>
+                            <label>
+                                CVV
+                                <input type="text" placeholder="123" />
+                            </label>
+                        </div>
+
+                        <button type="button" className="pagamento-botao">
+                            Pagar agora
+                        </button>
+                    </section>
 
                     <div className="resumo-seguro">
                         <Icone>

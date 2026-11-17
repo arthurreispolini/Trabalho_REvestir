@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useLocation } from "react-router-dom";
 import Header from "./header";
 import Footer from "./footer";
 import Cardproduto from "./cardproduto";
@@ -81,6 +82,9 @@ function CardsProdutos() {
   const [categoriasSelecionadas, setCategoriasSelecionadas] = useState([]);
   const [tamanhosSelecionados, setTamanhosSelecionados] = useState([]);
   const [precosSelecionados, setPrecosSelecionados] = useState([]);
+  const location = useLocation();
+
+  const termoBusca = new URLSearchParams(location.search).get("search")?.trim().toLowerCase() ?? "";
 
   function alternarFiltro(valor, listaSelecionada, setLista) {
     setLista((atual) =>
@@ -118,7 +122,12 @@ function CardsProdutos() {
       precosSelecionados.length === 0 ||
       precosSelecionados.some((faixa) => precoDentroDaFaixa(produto.preco, faixa));
 
-    return categoriaOk && tamanhoOk && precoOk;
+    const buscaOk =
+      !termoBusca ||
+      produto.nome.toLowerCase().includes(termoBusca) ||
+      produto.categoria.toLowerCase().includes(termoBusca);
+
+    return categoriaOk && tamanhoOk && precoOk && buscaOk;
   });
 
   return (
@@ -288,7 +297,11 @@ function CardsProdutos() {
                   />
                 ))
               ) : (
-                <p>Nenhum produto encontrado para os filtros selecionados.</p>
+                <p>
+                  {termoBusca
+                    ? `Nenhum produto encontrado para "${termoBusca}".`
+                    : "Nenhum produto encontrado para os filtros selecionados."}
+                </p>
               )}
 
             </section>

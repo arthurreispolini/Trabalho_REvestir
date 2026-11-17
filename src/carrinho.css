@@ -303,6 +303,59 @@
 .resumo-botao p{
     color: black;
 }
+
+.pagamento {
+    margin-top: 26px;
+    padding-top: 20px;
+    border-top: 1px solid var(--linha);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.pagamento h3 {
+    margin-bottom: 4px;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--texto);
+}
+
+.pagamento label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--texto-suave);
+}
+
+.pagamento input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--linha-forte);
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.02);
+    color: var(--texto);
+    font: inherit;
+}
+
+.pagamento-duplo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.pagamento-botao {
+    margin-top: 10px;
+    width: 100%;
+    height: 48px;
+    border: 0;
+    border-radius: 5px;
+    background: #f2ece4;
+    color: #12100d;
+    font-size: 15px;
+    font-weight: 500;
+}
+
 .resumo-seguro {
     display: flex;
     align-items: center;
