@@ -18,6 +18,7 @@ import destaque1 from "./assets/destaques/destaque1.jpg"
 import destaque2 from "./assets/destaques/destaque2.png"
 import destaque3 from "./assets/destaques/destaque3.png"
 import destaque4 from "./assets/destaques/destaque4.png"
+import camisa1 from "./assets/pagecontent/camisa_marrom_estampa.png"
 import footer from "./assets/pagecontent/footer.png"
 import gmail from "./assets/pagecontent/gmail.svg"
 import location from "./assets/pagecontent/location.svg"
@@ -51,6 +52,12 @@ const destaques = [
         nome: "Camisa oversized beje",
         preco: 159.99,
         imagem: destaque4
+    },
+      {
+         id:23,
+        nome: "Camisa oversized beje",
+        preco: 159.99,
+        imagem: camisa1
     }
 ]
 
