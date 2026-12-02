@@ -20,23 +20,10 @@
     aspect-ratio: 4 / 5;
     flex: none;
     overflow: hidden;
-    background-color: #e9e4dc;
-}
-/* Fundo: a própria foto desfocada, para não sobrar faixa vazia nas laterais */
-.card-destaque-div1::before {
-    content: "";
-    position: absolute;
-    inset: -12%;
-    background-image: var(--img);
-    background-size: cover;
-    background-position: center;
-    filter: blur(18px);
-    opacity: 0.9;
+    background-color: #f1f1f1;   /* mesma cor do fundo das fotos: a sobra do espaço "some" */
 }
 /* Foto inteira, sem corte e sem zoom */
 .card-destaque-div1 img {
-    position: relative;
-    z-index: 1;
     width: 100%;
     height: 100%;
     object-fit: contain;

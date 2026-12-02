@@ -29,7 +29,7 @@ function Cardproduto({ id, nome, preco, imagem }) {
 
     <div className="card-destaque">
 
-      <div className="card-destaque-div1" style={{ "--img": `url("${imagem}")` }}>
+      <div className="card-destaque-div1">
         <img src={imagem} alt={nome}/>
         <p onClick={() => alternar({ id, nome, preco, imagem })}>
           {favorito ? <FaHeart className="coracao" /> : <FaRegHeart />}
