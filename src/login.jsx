@@ -1,14 +1,17 @@
 import { useState } from "react"
+import { Link, useNavigate } from "react-router-dom"
 import "./login.css"
 
 function Login() {
     const [usuario, setUsuario] = useState("")
     const [senha, setSenha] = useState("")
+    const navigate = useNavigate()
 
     function handleSubmit(e) {
         e.preventDefault()
-        // TODO: chamar sua API de autenticação aqui
-        console.log({ usuario, senha })
+        // Login de demonstração: ainda não existe servidor de contas.
+        // Quando houver, é aqui que os dados (usuario, senha) serão enviados.
+        navigate("/")
     }
 
     return (
@@ -54,7 +57,7 @@ function Login() {
                         />
                     </label>
 
-                    <a className="login-esqueceu" href="/recuperar-senha">Esqueceu sua senha?</a>
+                    <Link className="login-esqueceu" to="/recuperar-senha">Esqueceu sua senha?</Link>
 
                     <button type="submit" className="login-botao login-botao-principal">
                         Entrar
@@ -77,7 +80,7 @@ function Login() {
                 </form>
 
                 <p className="login-cadastro">
-                    Não tem uma conta? <a href="/cadastro">Cadastre-se</a>
+                    Não tem uma conta? <Link to="/cadastro">Cadastre-se</Link>
                 </p>
             </main>
         </div>

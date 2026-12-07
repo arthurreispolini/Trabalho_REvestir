@@ -1,12 +1,17 @@
+:root{
+    --altura-header: 5rem;   /* altura do header; o espaço abaixo dele usa a mesma medida */
+}
 .header{
     display: grid;
     grid-template-columns: 40% 42% 18%;
     grid-template-rows: 100%;
     align-items: center;
     width: 100%;
-    height: 5rem;
+    height: var(--altura-header);
     background-color: #000;
     position: fixed;
+    top: 0;
+    left: 0;
     z-index: 10;
 }
  .titlediv{
@@ -146,4 +151,42 @@
     color: #1a1512;
     font-size: 0.7rem;
     font-weight: 600;
+}
+
+/* Espaço que ocupa o lugar do header fixo, para ele não cobrir o topo das páginas */
+.header-espaco{
+    height: var(--altura-header);
+}
+
+/* ---------- Celular: logo e ícones em cima, menu embaixo ---------- */
+@media (max-width: 700px) {
+    :root{
+        --altura-header: 7.2rem;
+    }
+    .header{
+        grid-template-columns: 1fr auto;
+        grid-template-rows: 4.2rem 3rem;
+    }
+    .titlediv{
+        grid-column: 1;
+        grid-row: 1;
+    }
+    .iconescadastrocart{
+        grid-column: 2;
+        grid-row: 1;
+        padding-right: 0.8rem;
+    }
+    .divpheader{
+        grid-column: 1 / span 2;
+        grid-row: 2;
+        gap: 10vw;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        height: 100%;
+    }
+    .logo-link{
+        margin-left: 0.8rem;
+    }
+    .logo-header{
+        height: 2rem;
+    }
 }

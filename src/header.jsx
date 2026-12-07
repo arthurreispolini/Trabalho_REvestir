@@ -90,6 +90,9 @@ function Header() {
         <Link to= "/produtos">
       <p>Feminino</p>
         </Link>
+        <Link to= "/doar">
+      <p>Doe e ganhe</p>
+        </Link>
       </div>
       <div className="iconescadastrocart">
 <Link to="/login" aria-label="Minha conta">
@@ -105,6 +108,7 @@ function Header() {
 </Link>
       </div>
     </div>
+    <div className="header-espaco" />
     </>
   );
 }

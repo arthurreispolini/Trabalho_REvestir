@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom"
 import Header from "./header"
 import Footer from "./footer"
 import { useCarrinho } from "./CarrinhoContext"
-import { useEffect } from "react"
+import { useEffect, useState } from "react"
 
 const moeda = (valor) =>
     valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })
@@ -15,8 +15,10 @@ const Icone = ({ children, className }) => (
 )
 
 function Carrinho() {
-    const { itens, totalItens, subtotal, alterarQuantidade, remover } = useCarrinho()
+    const { itens, totalItens, subtotal, valorDesconto, total, cupom, alterarQuantidade, remover, removerCupom } = useCarrinho()
     const location = useLocation()
+    const [freteCalculado, setFreteCalculado] = useState(false)
+    const [pago, setPago] = useState(false)
 
     useEffect(() => {
         if (!location.hash) return
@@ -96,12 +98,26 @@ function Carrinho() {
                     </div>
                     <div className="resumo-linha">
                         <span>Frete</span>
-                        <a href="#frete">Calcular</a>
+                        {freteCalculado
+                            ? <span>Grátis</span>
+                            : <button type="button" className="link-botao" onClick={() => setFreteCalculado(true)}>Calcular</button>}
                     </div>
+
+                    {cupom ? (
+                        <div className="resumo-linha resumo-desconto">
+                            <span>
+                                Desconto da doação ({cupom.percentual}%)
+                                <button type="button" className="link-botao" onClick={removerCupom}>remover</button>
+                            </span>
+                            <span>− {moeda(valorDesconto)}</span>
+                        </div>
+                    ) : (
+                        <Link to="/doar" className="resumo-doar">Doou roupas? Ganhe até 20% de desconto →</Link>
+                    )}
 
                     <div className="resumo-total">
                         <span>Total</span>
-                        <span>{moeda(subtotal)}</span>
+                        <span>{moeda(total)}</span>
                     </div>
 
                     <button type="button" className="resumo-botao" disabled={itens.length === 0} onClick={() => window.location.hash = "pagamento"}>
@@ -110,7 +126,8 @@ function Carrinho() {
                     </button>
 
                     <section id="pagamento" className="pagamento">
-                        <h3>Pagamento</h3>
+                        <h3>Pagamento (simulação)</h3>
+                        <p className="pagamento-aviso">Ambiente de demonstração: não digite dados reais de cartão.</p>
 
                         <label>
                             Nome no cartão
@@ -133,9 +150,10 @@ function Carrinho() {
                             </label>
                         </div>
 
-                        <button type="button" className="pagamento-botao">
+                        <button type="button" className="pagamento-botao" onClick={() => setPago(true)}>
                             Pagar agora
                         </button>
+                        {pago && <p className="pagamento-ok">Pedido realizado com sucesso (simulação) ✓</p>}
                     </section>
 
                     <div className="resumo-seguro">

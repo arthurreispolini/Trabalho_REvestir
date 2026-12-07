@@ -1,0 +1,288 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&display=swap");
+
+.doacao-page {
+    --fundo: #0b0a09;
+    --linha: rgba(255, 255, 255, 0.14);
+    --linha-forte: rgba(255, 255, 255, 0.32);
+    --texto: #f2ece4;
+    --texto-suave: rgba(242, 236, 228, 0.6);
+    --creme: #e9e0d5;
+
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--fundo);
+    color: var(--texto);
+}
+
+.doacao-page *,
+.doacao-page *::before,
+.doacao-page *::after {
+    box-sizing: border-box;
+}
+
+.doacao-page h1,
+.doacao-page h2,
+.doacao-page h3,
+.doacao-page p {
+    margin: 0;
+}
+
+/* ---------- Banner ---------- */
+.doacao-banner {
+    height: 240px;
+    border-bottom: 1px solid var(--linha);
+    background-image:
+        linear-gradient(90deg, #0b0a09 0%, rgba(11, 10, 9, 0.85) 38%, rgba(11, 10, 9, 0.25) 80%),
+        url("./assets/produtos/banner_produtos.jpg");
+    background-size: cover;
+    background-position: center right;
+}
+
+.doacao-banner-texto {
+    max-width: 1100px;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+}
+
+.doacao-banner h1 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(2.2rem, 4.4vw, 3.6rem);
+    line-height: 1.05;
+}
+
+.doacao-banner p {
+    max-width: 520px;
+    font-size: clamp(0.95rem, 1.4vw, 1.1rem);
+    font-weight: 300;
+}
+
+/* ---------- Conteúdo ---------- */
+.doacao-principal {
+    flex: 1;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 48px 40px 72px;
+    display: flex;
+    flex-direction: column;
+    gap: 52px;
+}
+
+.doacao-titulo {
+    margin-bottom: 20px;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 500;
+    font-size: 28px;
+}
+
+.doacao-passos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.doacao-passos article,
+.doacao-faixas article {
+    padding: 24px;
+    border: 1px solid var(--linha);
+    border-radius: 8px;
+}
+
+.doacao-passos span {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    margin-bottom: 14px;
+    border: 1px solid var(--linha-forte);
+    border-radius: 50%;
+    font-size: 14px;
+}
+
+.doacao-passos h3 {
+    margin-bottom: 8px;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.doacao-passos p {
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--texto-suave);
+}
+
+.doacao-faixas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    text-align: center;
+}
+
+.doacao-faixas strong {
+    display: block;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 500;
+    font-size: 48px;
+    line-height: 1;
+}
+
+.doacao-faixas span {
+    display: block;
+    margin: 6px 0 12px;
+    font-size: 13px;
+    color: var(--texto-suave);
+}
+
+.doacao-faixas p {
+    font-size: 14px;
+}
+
+/* ---------- Formulário ---------- */
+.doacao-formulario {
+    padding: 32px;
+    border: 1px solid var(--linha);
+    border-radius: 8px;
+}
+
+.doacao-formulario form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    max-width: 640px;
+}
+
+.doacao-formulario label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--texto-suave);
+}
+
+.doacao-formulario input,
+.doacao-formulario select {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid var(--linha-forte);
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--texto);
+    font: inherit;
+    font-size: 14px;
+}
+
+.doacao-formulario select option {
+    color: #111;
+}
+
+.doacao-duplo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.doacao-previa {
+    font-size: 14px;
+    color: #9fd3a8;
+}
+
+.doacao-erro {
+    font-size: 13.5px;
+    color: #e0a38f;
+}
+
+.doacao-botao {
+    display: inline-block;
+    padding: 15px 32px;
+    border: 0;
+    border-radius: 5px;
+    background: var(--creme);
+    color: #1a1512;
+    font: inherit;
+    font-size: 14.5px;
+    text-align: center;
+    cursor: pointer;
+    transition: filter 0.2s ease;
+}
+
+.doacao-botao:hover {
+    filter: brightness(1.06);
+}
+
+.doacao-botao-claro {
+    background: transparent;
+    border: 1px solid var(--linha-forte);
+    color: var(--texto);
+}
+
+/* ---------- Resultado ---------- */
+.doacao-sucesso {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 0;
+    text-align: center;
+}
+
+.doacao-sucesso h2 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 500;
+    font-size: 32px;
+}
+
+.doacao-sucesso p {
+    max-width: 520px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--texto-suave);
+}
+
+.doacao-cupom {
+    padding: 14px 30px;
+    border: 1px dashed var(--creme);
+    border-radius: 6px;
+    font-size: 22px;
+    letter-spacing: 0.18em;
+}
+
+.doacao-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.doacao-aviso {
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: center;
+    color: var(--texto-suave);
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 800px) {
+    .doacao-banner-texto,
+    .doacao-principal {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .doacao-passos,
+    .doacao-faixas,
+    .doacao-duplo {
+        grid-template-columns: 1fr;
+    }
+
+    .doacao-formulario {
+        padding: 22px 18px;
+    }
+}
