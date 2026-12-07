@@ -91,7 +91,7 @@ function Header() {
       <p>Feminino</p>
         </Link>
         <Link to= "/doar">
-      <p>Doe e ganhe</p>
+      <p>Doações</p>
         </Link>
       </div>
       <div className="iconescadastrocart">

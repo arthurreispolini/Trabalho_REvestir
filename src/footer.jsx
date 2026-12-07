@@ -22,7 +22,7 @@ function Footer() {
 
             <div>
                 <h4>Contato</h4>
-                <a href="mailto:REvestir@gmail.com" className="rodape-icone">
+               <a href="https://mail.google.com/mail/?view=cm&to=REvestir@gmail.com" className="rodape-icone" target="_blank" rel="noopener noreferrer">
                     <Icone><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></Icone>
                     REvestir@gmail.com
                 </a>
@@ -46,7 +46,7 @@ function Footer() {
 
             <div>
                 <h4>Redes sociais</h4>
-                <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" className="rodape-icone">
+                <a href="https://www.instagram.com/revestir.sustentavel/" target="_blank" rel="noopener noreferrer" className="rodape-icone">
                     <Icone className="rede-instagram">
                         <rect x="3" y="3" width="18" height="18" rx="5" />
                         <circle cx="12" cy="12" r="4" />
@@ -54,13 +54,13 @@ function Footer() {
                     </Icone>
                     Instagram
                 </a>
-                <a href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" className="rodape-icone">
-                    <Icone className="rede-preenchida">
-                        <path d="M14 3h3a5 5 0 0 0 4 4v3a8 8 0 0 1-4-1.2V15a6 6 0 1 1-6-6v3.2a3 3 0 1 0 3 2.8z" />
-                    </Icone>
-                    tikTok
-                </a>
-                <a href="https://x.com" target="_blank" rel="noopener noreferrer" className="rodape-icone">
+               <Link to="/tiktok" className="rodape-icone">
+    <Icone className="rede-preenchida">
+        <path d="M14 3h3a5 5 0 0 0 4 4v3a8 8 0 0 1-4-1.2V15a6 6 0 1 1-6-6v3.2a3 3 0 1 0 3 2.8z" />
+    </Icone>
+    TikTok
+</Link>
+                <a href="https://x.com/revestirsustent" target="_blank" rel="noopener noreferrer" className="rodape-icone">
                     <Icone><path d="M4 4l16 16M20 4L4 20" /></Icone>
                     Twitter (X)
                 </a>

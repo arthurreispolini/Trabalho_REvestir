@@ -57,6 +57,7 @@ top: 15%;
 }
 
 .card1 ,.card2, .card3 ,.card4{
+    display: block;
     transition: transform 1s ease;
     height: clamp(6vw, 9vw, 12vh);
     width: 17vw;

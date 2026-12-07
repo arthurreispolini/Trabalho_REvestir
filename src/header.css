@@ -97,7 +97,7 @@
     font-size: clamp(0.875rem, 0.6vw + 0.8rem, 1.5rem);
 }
 .divpheader :hover{
-    color: aqua;
+    color: #c9bcbc;
     cursor: pointer;
 }
 .iconescadastrocart{
@@ -108,7 +108,7 @@
     color: #fff;
 }
 .iconescadastrocart :hover{
-    color: aqua;
+   color: #c9bcbc;
     cursor: pointer;
 }
 .iconecadastro{

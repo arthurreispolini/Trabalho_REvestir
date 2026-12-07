@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import Header from "./header";
 import Footer from "./footer";
@@ -65,11 +65,23 @@ function GrupoFiltro({ titulo, opcoes, selecionados, setSelecionados }) {
 }
 
 function CardsProdutos() {
-  const [categoriasSelecionadas, setCategoriasSelecionadas] = useState([]);
+  const location = useLocation();
+
+  // categoria vinda da home (/produtos?categoria=Masculino); só vale se for uma categoria existente
+  const categoriaDaUrl = new URLSearchParams(location.search).get("categoria");
+  const categoriaValida = CATEGORIAS.includes(categoriaDaUrl) ? categoriaDaUrl : null;
+
+  const [categoriasSelecionadas, setCategoriasSelecionadas] = useState(
+    categoriaValida ? [categoriaValida] : []
+  );
   const [tamanhosSelecionados, setTamanhosSelecionados] = useState([]);
   const [precosSelecionados, setPrecosSelecionados] = useState([]);
   const [ordem, setOrdem] = useState("populares");
-  const location = useLocation();
+
+  // se a URL mudar com a página já aberta, marca a categoria nova
+  useEffect(() => {
+    if (categoriaValida) setCategoriasSelecionadas([categoriaValida]);
+  }, [categoriaValida]);
 
   // termo digitado na pesquisa do header (/produtos?search=...)
   const termoBusca = new URLSearchParams(location.search).get("search")?.trim().toLowerCase() ?? "";

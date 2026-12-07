@@ -30,10 +30,10 @@ const destaques = produtos.filter((produto) => IDS_DESTAQUES.includes(produto.id
 
 <div className="cards-categoria">
 
-<div className="card1"></div>
-<div className="card2"></div>
-<div className="card3"></div>
-<div className="card4"></div>
+<Link to="/produtos?categoria=Masculino" className="card1" aria-label="Masculino"></Link>
+<Link to="/produtos?categoria=Feminino" className="card2" aria-label="Feminino"></Link>
+<Link to="/produtos?categoria=Cal%C3%A7ados" className="card3" aria-label="Calçados"></Link>
+<Link to="/produtos?categoria=Acess%C3%B3rios" className="card4" aria-label="Acessórios"></Link>
 
 </div>
 

@@ -7,12 +7,6 @@ import destaque2 from "./assets/destaques/destaque2.png"
 import destaque3 from "./assets/destaques/destaque3.png"
 import destaque4 from "./assets/destaques/destaque4.png"
 
-import camisetaMarromLisa from "./assets/pagecontent/camisa_marrom.png"
-import camisetaMarromEstampa from "./assets/pagecontent/camisa_marrom_estampa.png"
-import camisaJeansEtnica from "./assets/pagecontent/camisa_praia_azul.jpg"
-import camisaPraiaLinho from "./assets/pagecontent/camisa_praia_branca.jpg"
-import camisaFlanelaXadrez from "./assets/pagecontent/camisa_xadrez.jpg"
-
 // Carrega todas as fotos das pastas assets/pagecontent e assets/produtos.
 // foto("nome1", "nome2") usa a primeira que existir (sem precisar da extensão .jpg/.png).
 // Se nenhuma existir, mostra a foto do destaque1 em vez de quebrar o site.
@@ -44,16 +38,15 @@ export const produtos = [
   { id: 2, nome: "Camisa oversized cinza escura", preco: 159.99, imagem: destaque2, categoria: "Masculino", tamanhos: ["M", "G", "GG"] },
   { id: 3, nome: "Camisa oversized marrom escura", preco: 159.99, imagem: destaque3, categoria: "Masculino", tamanhos: ["P", "M"] },
   { id: 4, nome: "Camisa oversized bege", preco: 159.99, imagem: destaque4, categoria: "Feminino", tamanhos: ["P", "M", "G"] },
-  { id: 5, nome: "Camisa básica branca", preco: 129.99, imagem: destaque1, categoria: "Masculino", tamanhos: ["M", "G"] },
-  { id: 6, nome: "Camisa básica preta", preco: 129.99, imagem: destaque2, categoria: "Feminino", tamanhos: ["P", "M"] },
-  { id: 7, nome: "Camisa casual marrom", preco: 139.99, imagem: destaque3, categoria: "Masculino", tamanhos: ["G", "GG"] },
-  { id: 8, nome: "Camisa oversized bege", preco: 149.99, imagem: destaque4, categoria: "Feminino", tamanhos: ROUPA },
+  { id: 5, nome: "Camisa básica branca", preco: 129.99, imagem: foto("camisa_basica_branca"), categoria: "Masculino", tamanhos: ["M", "G"] },
+  { id: 6, nome: "Camisa básica preta", preco: 129.99, imagem: foto("camisa_basica_preta"), categoria: "Feminino", tamanhos: ["P", "M"] },
+  { id: 7, nome: "Camisa casual marrom", preco: 139.99, imagem: foto("camisa_casual_marrom"), categoria: "Masculino", tamanhos: ["G", "GG"] },
   { id: 14, nome: "Camisa social off-white", preco: 189.99, imagem: foto("camisa_social_off_white"), categoria: "Feminino", tamanhos: ["P", "M", "G"] },
-  { id: 22, nome: "Camiseta básica marrom chocolate", preco: 129.99, imagem: camisetaMarromLisa, categoria: "Feminino", tamanhos: ROUPA },
-  { id: 23, nome: "Camiseta estampa Estrela marrom", preco: 169.99, imagem: camisetaMarromEstampa, categoria: "Masculino", tamanhos: ROUPA },
-  { id: 24, nome: "Camisa jeans manga curta étnica", preco: 229.99, imagem: camisaJeansEtnica, categoria: "Masculino", tamanhos: ["M", "G", "GG"] },
-  { id: 25, nome: "Camisa de praia linho estampada", preco: 199.99, imagem: camisaPraiaLinho, categoria: "Feminino", tamanhos: ["P", "M", "G"] },
-  { id: 26, nome: "Camisa xadrez flanela verde", preco: 219.99, imagem: camisaFlanelaXadrez, categoria: "Masculino", tamanhos: ["M", "G", "GG"] },
+  { id: 22, nome: "Camiseta básica marrom chocolate", preco: 129.99, imagem: foto("camisa_basica_marrom"), categoria: "Feminino", tamanhos: ROUPA },
+  { id: 23, nome: "Camiseta estampa Estrela marrom", preco: 169.99, imagem: foto("camisa_estampa_estrela"), categoria: "Masculino", tamanhos: ROUPA },
+  { id: 24, nome: "Camisa jeans manga curta étnica", preco: 229.99, imagem: foto("camisa_jeans_manga_curta_etnica"), categoria: "Masculino", tamanhos: ["M", "G", "GG"] },
+  { id: 25, nome: "Camisa de praia linho estampada", preco: 199.99, imagem: foto("camisa_praia_linho_estampada"), categoria: "Feminino", tamanhos: ["P", "M", "G"] },
+  { id: 26, nome: "Camisa xadrez flanela verde", preco: 219.99, imagem: foto("camisa_xadrez_flanelada_verde"), categoria: "Masculino", tamanhos: ["M", "G", "GG"] },
 
   // ---------- Calças e moletom ----------
   { id: 9, nome: "Calça cargo preta", preco: 249.99, imagem: foto("calca_cargo_preta"), categoria: "Masculino", tamanhos: ROUPA },
