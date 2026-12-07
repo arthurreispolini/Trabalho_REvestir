@@ -1,0 +1,141 @@
+/* =====================================================================
+   Estilos responsivos para celular.
+   Arquivo NOVO: nada do CSS original foi alterado. Estas regras usam
+   media queries, então só entram em ação em telas pequenas —
+   no desktop o site continua exatamente como antes.
+   ===================================================================== */
+
+/* ---------------------------------------------------------------
+   Home
+   --------------------------------------------------------------- */
+@media (max-width: 700px) {
+    /* Texto da imagem inicial: mais perto da borda e em tamanho legível */
+    .divimageminicial h1 {
+        left: 6%;
+        font-size: 1.3rem;
+    }
+    .divimageminicial p {
+        left: 6%;
+        font-size: 0.85rem;
+    }
+
+    /* Títulos das seções (Categorias / Destaques) */
+    .categorias,
+    .destaques {
+        font-size: 1.05rem;
+    }
+    .linha,
+    .linha2 {
+        width: 22%;
+    }
+
+    /* Cards de categoria: 2 por linha, com tamanho decente */
+    .cards-categoria {
+        height: auto;
+        gap: 4vw;
+        padding: 0 3vw;
+    }
+    .card1,
+    .card2,
+    .card3,
+    .card4 {
+        width: 44vw;
+        height: 30vw;
+    }
+
+    /* Cards de destaque: 2 por linha */
+    .cards-destaques {
+        gap: 16px;
+        padding: 2% 4% 10%;
+    }
+    .cards-destaques .card-destaque {
+        width: calc(50% - 8px);
+    }
+}
+
+/* ---------------------------------------------------------------
+   Header
+   --------------------------------------------------------------- */
+@media (max-width: 700px) {
+    /* Ícones um pouco maiores: mais fáceis de tocar no celular */
+    .header .iconecadastro,
+    .header .carrinho {
+        font-size: 1.5rem;
+    }
+
+    /* 16px evita o zoom automático do iPhone ao focar o campo */
+    .header .input_lupa {
+        font-size: 16px;
+    }
+
+    /* Pesquisa aberta flutua sobre o logo, sem esmagar os ícones */
+    .header .pesquisa.aberta {
+        position: absolute;
+        top: 0.85rem;
+        left: 0.8rem;
+        right: 7.2rem;
+        width: auto;
+        z-index: 3;
+        background-color: #000;
+    }
+}
+
+/* Telas muito estreitas: menu mais compacto para caber sem overflow */
+@media (max-width: 380px) {
+    .divpheader {
+        gap: 6vw;
+    }
+}
+
+/* ---------------------------------------------------------------
+   Página de produtos
+   --------------------------------------------------------------- */
+
+/* Tablet: coluna de filtros um pouco mais larga */
+@media (max-width: 900px) {
+    .pai_filtros_produtos_parte {
+        grid-template-columns: 24% 76%;
+    }
+    .fundo_filtros {
+        width: 85%;
+        margin-left: 7%;
+    }
+}
+
+/* Celular: filtros empilham acima dos produtos */
+@media (max-width: 700px) {
+    .pai_filtros_produtos_parte {
+        grid-template-columns: 1fr;
+    }
+    .filtros {
+        padding-top: 1rem;
+    }
+    .fundo_filtros {
+        position: static;
+        width: min(480px, 92%);
+        margin: 0 auto;
+    }
+    .container-ordenar {
+        padding-top: 4%;
+    }
+    .select-ordenar {
+        width: min(250px, 70vw);
+    }
+
+    /* Card ocupa a coluna da grade (evita scroll horizontal) */
+    .card-destaque {
+        width: 100%;
+    }
+}
+
+/* ---------------------------------------------------------------
+   Formulários: 16px nos campos evita o zoom automático do iPhone
+   --------------------------------------------------------------- */
+@media (max-width: 700px) {
+    .login-campo input,
+    .doacao-formulario input,
+    .doacao-formulario select,
+    .pagamento input {
+        font-size: 16px;
+    }
+}
