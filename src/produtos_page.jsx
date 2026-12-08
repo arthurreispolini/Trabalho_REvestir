@@ -67,20 +67,17 @@ function GrupoFiltro({ titulo, opcoes, selecionados, setSelecionados }) {
 function CardsProdutos() {
   const location = useLocation();
 
-  // categoria vinda da home (/produtos?categoria=Masculino); só vale se for uma categoria existente
-  const categoriaDaUrl = new URLSearchParams(location.search).get("categoria");
-  const categoriaValida = CATEGORIAS.includes(categoriaDaUrl) ? categoriaDaUrl : null;
+  // categoria vinda da URL, por exemplo /produtos?categoria=Calçados (links da home, do header e do rodapé)
+  const categoriaUrl = new URLSearchParams(location.search).get("categoria");
+  const categoriaValida = CATEGORIAS.includes(categoriaUrl) ? categoriaUrl : null;
 
-  const [categoriasSelecionadas, setCategoriasSelecionadas] = useState(
-    categoriaValida ? [categoriaValida] : []
-  );
+  const [categoriasSelecionadas, setCategoriasSelecionadas] = useState(categoriaValida ? [categoriaValida] : []);
   const [tamanhosSelecionados, setTamanhosSelecionados] = useState([]);
   const [precosSelecionados, setPrecosSelecionados] = useState([]);
   const [ordem, setOrdem] = useState("populares");
-
-  // se a URL mudar com a página já aberta, marca a categoria nova
+  // quando a categoria da URL muda, o filtro acompanha (inclusive ao voltar para /produtos sem categoria)
   useEffect(() => {
-    if (categoriaValida) setCategoriasSelecionadas([categoriaValida]);
+    setCategoriasSelecionadas(categoriaValida ? [categoriaValida] : []);
   }, [categoriaValida]);
 
   // termo digitado na pesquisa do header (/produtos?search=...)
@@ -176,6 +173,7 @@ function CardsProdutos() {
                     nome={produto.nome}
                     preco={produto.preco}
                     imagem={produto.imagem}
+                    tamanhos={produto.tamanhos}
                   />
                 ))
               ) : (

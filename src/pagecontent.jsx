@@ -9,6 +9,15 @@ import { produtos } from "./produtos";
 // Para trocar os destaques, é só mudar os ids desta lista.
 const IDS_DESTAQUES = [1, 2, 3, 4]
 
+// Cada card de categoria leva para a página de produtos já filtrada por ela.
+// "classe" é quem define a imagem do card no pagecontent.css.
+const CATEGORIAS_HOME = [
+    { nome: "Masculino", classe: "card1" },
+    { nome: "Feminino", classe: "card2" },
+    { nome: "Calçados", classe: "card3" },
+    { nome: "Acessórios", classe: "card4" },
+]
+
 function PageContent(){
 
 const destaques = produtos.filter((produto) => IDS_DESTAQUES.includes(produto.id))
@@ -30,10 +39,14 @@ const destaques = produtos.filter((produto) => IDS_DESTAQUES.includes(produto.id
 
 <div className="cards-categoria">
 
-<Link to="/produtos?categoria=Masculino" className="card1" aria-label="Masculino"></Link>
-<Link to="/produtos?categoria=Feminino" className="card2" aria-label="Feminino"></Link>
-<Link to="/produtos?categoria=Cal%C3%A7ados" className="card3" aria-label="Calçados"></Link>
-<Link to="/produtos?categoria=Acess%C3%B3rios" className="card4" aria-label="Acessórios"></Link>
+{CATEGORIAS_HOME.map((categoria) => (
+    <Link
+        key={categoria.nome}
+        to={`/produtos?categoria=${encodeURIComponent(categoria.nome)}`}
+        className={categoria.classe}
+        aria-label={`Ver produtos: ${categoria.nome}`}
+    ></Link>
+))}
 
 </div>
 
@@ -54,6 +67,7 @@ const destaques = produtos.filter((produto) => IDS_DESTAQUES.includes(produto.id
     nome={destaque.nome}
     preco={destaque.preco}
     imagem={destaque.imagem}
+    tamanhos={destaque.tamanhos}
  />
         ))}
 </div>

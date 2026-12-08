@@ -2,7 +2,7 @@
     display: flex;
     flex-direction: column;
     width: clamp(180px, 20vw, 300px);
-    background-color: #ebebeb;
+    background-color: #F1F1F1;
     border: 1px solid rgba(0, 0, 0, 0.089);
     border-radius: 10px;
     overflow: hidden;
@@ -20,7 +20,7 @@
     aspect-ratio: 4 / 5;
     flex: none;
     overflow: hidden;
-    background-color: #ebebeb;   /* mesma cor do fundo das fotos: a sobra do espaço "some" */
+    background-color: #f1f1f1;   /* mesma cor do fundo das fotos: a sobra do espaço "some" */
 }
 /* Foto inteira, sem corte e sem zoom */
 .card-destaque-div1 img {
@@ -96,6 +96,45 @@
 }
 .coracao{
     color: red;
+}
+
+/* ---------- Tamanhos ---------- */
+.tamanhos-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.tamanho-rotulo {
+    margin: 0;
+    font-size: 12px;
+    color: rgba(0, 0, 0, 0.55);
+}
+.tamanho-lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+/* mais específico que ".card-destaque-div2 button" para não herdar o tamanho dos botões grandes */
+.card-destaque-div2 .tamanho-opcao {
+    width: auto;
+    min-width: 34px;
+    height: 30px;
+    padding: 0 8px;
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    border-radius: 5px;
+    background: #fff;
+    color: #1b1b1b;
+    font-size: 12.5px;
+}
+.card-destaque-div2 .tamanho-opcao.ativo {
+    background: #111;
+    border-color: #111;
+    color: #fff;
+}
+.tamanho-erro {
+    margin: 0;
+    font-size: 12px;
+    color: #c0392b;
 }
 
 @media (max-width: 480px) {

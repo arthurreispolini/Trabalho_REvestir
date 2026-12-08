@@ -52,7 +52,7 @@ function Carrinho() {
                         )}
 
                         {itens.map((item) => (
-                            <article className="item" key={item.id}>
+                            <article className="item" key={item.chave}>
                                 <img className="item-img" src={item.imagem} alt={item.nome} />
 
                                 <div className="item-info">
@@ -63,18 +63,18 @@ function Carrinho() {
                                 </div>
 
                                 <div className="item-qtd">
-                                    <button type="button" onClick={() => alterarQuantidade(item.id, -1)} aria-label="Diminuir">
+                                    <button type="button" onClick={() => alterarQuantidade(item.chave, -1)} aria-label="Diminuir">
                                         <Icone><path d="M6 12h12" /></Icone>
                                     </button>
                                     <span>{item.quantidade}</span>
-                                    <button type="button" onClick={() => alterarQuantidade(item.id, 1)} aria-label="Aumentar">
+                                    <button type="button" onClick={() => alterarQuantidade(item.chave, 1)} aria-label="Aumentar">
                                         <Icone><path d="M6 12h12M12 6v12" /></Icone>
                                     </button>
                                 </div>
 
                                 <span className="item-total">{moeda(item.preco * item.quantidade)}</span>
 
-                                <button type="button" className="item-remover" onClick={() => remover(item.id)} aria-label="Remover item">
+                                <button type="button" className="item-remover" onClick={() => remover(item.chave)} aria-label="Remover item">
                                     <Icone>
                                         <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" />
                                     </Icone>

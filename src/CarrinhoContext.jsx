@@ -7,7 +7,9 @@ const CHAVE_CUPOM = "revestir_cupom"
 function lerCarrinhoSalvo() {
     try {
         const salvo = localStorage.getItem(CHAVE_STORAGE)
-        return salvo ? JSON.parse(salvo) : []
+        const itens = salvo ? JSON.parse(salvo) : []
+        // carrinhos salvos antes dos tamanhos não tinham "chave": cria uma
+        return itens.map((i) => ({ ...i, chave: i.chave ?? `${i.id}|${i.tamanho ?? ""}` }))
     } catch {
         return []
     }
@@ -53,28 +55,30 @@ export function CarrinhoProvider({ children }) {
         setCupom(null)
     }
 
+    // O mesmo produto em tamanhos diferentes vira linhas diferentes no carrinho.
     function adicionar(produto) {
+        const chave = `${produto.id}|${produto.tamanho ?? ""}`
         setItens((atual) => {
-            const existe = atual.some((i) => i.id === produto.id)
+            const existe = atual.some((i) => i.chave === chave)
             if (existe) {
                 return atual.map((i) =>
-                    i.id === produto.id ? { ...i, quantidade: i.quantidade + 1 } : i
+                    i.chave === chave ? { ...i, quantidade: i.quantidade + 1 } : i
                 )
             }
-            return [...atual, { ...produto, quantidade: 1 }]
+            return [...atual, { ...produto, chave, quantidade: 1 }]
         })
     }
 
-    function alterarQuantidade(id, delta) {
+    function alterarQuantidade(chave, delta) {
         setItens((atual) =>
             atual.map((i) =>
-                i.id === id ? { ...i, quantidade: Math.max(1, i.quantidade + delta) } : i
+                i.chave === chave ? { ...i, quantidade: Math.max(1, i.quantidade + delta) } : i
             )
         )
     }
 
-    function remover(id) {
-        setItens((atual) => atual.filter((i) => i.id !== id))
+    function remover(chave) {
+        setItens((atual) => atual.filter((i) => i.chave !== chave))
     }
 
     const totalItens = itens.reduce((soma, i) => soma + i.quantidade, 0)
